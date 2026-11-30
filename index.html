@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kopi Nusantara — Praktikum Pertemuan 10 (Tailwind CSS)</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- 1. CUSTOM THEME / DESIGN TOKENS -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            kopi: {
+              50: '#fdf8f3',
+              100: '#f8ece0',
+              200: '#efd6bd',
+              500: '#a66b38',
+              700: '#6f4225',
+              800: '#57331c',
+              900: '#3e2514',
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- 2. KOMPONEN CUSTOM DENGAN @layer components & @apply -->
+  <style type="text/tailwindcss">
+    @layer components {
+      .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full
+               bg-amber-400 text-kopi-900 font-bold text-sm
+               hover:bg-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300 focus:ring-offset-2
+               active:scale-95 transition duration-200 shadow-lg shadow-kopi-900/10;
+      }
+      .btn-outline {
+        @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full
+               border border-kopi-200 text-kopi-800 font-semibold text-sm bg-white
+               hover:bg-kopi-50 focus:outline-none focus:ring-2 focus:ring-kopi-500
+               transition duration-200;
+      }
+      .card-kopi {
+        @apply bg-white rounded-3xl border border-stone-200/80 p-5 shadow-sm
+               hover:-translate-y-1 hover:shadow-2xl transition duration-300 flex flex-col justify-between;
+      }
+      .badge-roast {
+        @apply inline-block px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wide
+               bg-kopi-100 text-kopi-800;
+      }
+      /* TUGAS LANGKAH 4: Tambahkan komponen custom .badge-promo di bawah ini */
+    }
+  </style>
+</head>
+<body class="bg-[#fbf8f4] text-stone-800 font-sans antialiased">
+
+  <!-- TOP INFO BAR -->
+  <div class="bg-[#24150f] text-amber-100 text-xs py-2.5 px-4 text-center">
+    Materi Praktikum Pertemuan 10: <span class="font-semibold text-amber-300">Tailwind CSS</span> —
+    <a href="perbandingan-bootstrap-vs-tailwind.html" class="underline decoration-amber-400/50 underline-offset-2 hover:text-white ml-1">
+      Lihat Demo Perbandingan Bootstrap vs Tailwind &rarr;
+    </a>
+  </div>
+
+  <!-- NAVBAR RESPONSIF (Mobile-First: hidden md:flex & md:hidden) -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-stone-200/70 shadow-sm">
+    <nav class="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-kopi-700 to-amber-800 text-amber-100 flex items-center justify-center font-display font-bold text-xl shadow-lg shadow-kopi-900/20">K</span>
+        <div>
+          <span class="font-display font-bold text-xl text-kopi-900 block leading-none">Kopi Nusantara</span>
+          <span class="text-[10px] text-stone-500 tracking-[0.18em] uppercase">Single Origin Roastery</span>
+        </div>
+      </a>
+
+      <!-- Menu Desktop (>= 768px) -->
+      <ul class="hidden md:flex items-center gap-8 text-sm font-semibold text-stone-600">
+        <li><a href="#beranda" class="hover:text-kopi-700 transition">Beranda</a></li>
+        <li><a href="#keunggulan" class="hover:text-kopi-700 transition">Keunggulan</a></li>
+        <li><a href="#katalog" class="hover:text-kopi-700 transition">Katalog Kopi</a></li>
+        <li><a href="#kontak" class="hover:text-kopi-700 transition">Kontak</a></li>
+      </ul>
+
+      <div class="hidden md:flex items-center gap-3">
+        <a href="#katalog" class="btn-primary py-2.5 px-5">Pesan Biji Kopi</a>
+      </div>
+
+      <!-- Tombol Mobile (< 768px) -->
+      <button id="menu-btn" aria-label="Buka Menu" class="md:hidden p-2 rounded-xl border border-stone-200 text-stone-700 hover:bg-kopi-50 transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Dropdown Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-stone-200 bg-white px-6 py-4 space-y-3 text-sm font-semibold">
+      <a href="#beranda" class="block text-stone-700 hover:text-kopi-700">Beranda</a>
+      <a href="#keunggulan" class="block text-stone-700 hover:text-kopi-700">Keunggulan</a>
+      <a href="#katalog" class="block text-stone-700 hover:text-kopi-700">Katalog Kopi</a>
+      <a href="#kontak" class="block text-stone-700 hover:text-kopi-700">Kontak</a>
+      <a href="#katalog" class="btn-primary w-full text-center">Pesan Biji Kopi</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION (Utility-First Layout + Responsive Grid) -->
+  <section id="beranda" class="relative isolate overflow-hidden bg-gradient-to-br from-[#24150f] via-kopi-900 to-kopi-700 text-white">
+    <div class="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full bg-amber-400/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-48 left-1/3 h-96 w-96 rounded-full bg-orange-300/10 blur-3xl"></div>
+    <div class="relative mx-auto max-w-7xl px-6 py-14 md:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+      <div class="lg:col-span-7 text-center lg:text-left">
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-amber-200/20 bg-white/10 text-amber-200 text-xs font-semibold mb-6">
+          Dipanggang Segar Setiap Minggu • 100% Petani Lokal
+        </span>
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
+          Cita Rasa Kopi Terbaik dari <span class="text-amber-300">Pelosok Nusantara</span>
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-kopi-100/80 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+          Dari dataran tinggi Gayo hingga lereng gunung Flores. Kami memilih biji kopi spesialti terbaik dan menyangrainya secara presisi untuk pengalaman seduh harian Anda.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+          <a href="#katalog" class="btn-primary w-full sm:w-auto">Jelajahi Katalog</a>
+          <a href="perbandingan-bootstrap-vs-tailwind.html" class="btn-outline w-full sm:w-auto border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white">Bootstrap vs Tailwind</a>
+        </div>
+
+        <!-- Mini Stats -->
+        <div class="mt-10 pt-8 border-t border-white/15 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+          <div>
+            <p class="text-2xl font-bold text-white">12+</p>
+            <p class="text-xs text-kopi-100/60">Daerah Asal</p>
+          </div>
+          <div>
+            <p class="text-2xl font-bold text-white">4.9/5</p>
+            <p class="text-xs text-kopi-100/60">Rating Pelanggan</p>
+          </div>
+          <div>
+            <p class="text-2xl font-bold text-white">24 Jam</p>
+            <p class="text-xs text-kopi-100/60">Roast-to-Ship</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual Card -->
+      <div class="lg:col-span-5">
+        <div class="relative rounded-[2rem] border border-white/15 bg-white/10 p-4 shadow-2xl shadow-black/20 backdrop-blur-sm">
+          <div class="overflow-hidden rounded-[1.5rem] bg-[#f7ede1]">
+          <img src="assets/kopi-gayo.svg" alt="Ilustrasi Kemasan Kopi Nusantara" class="w-full h-64 md:h-72 object-contain transition duration-500 hover:scale-105" />
+          </div>
+          <div class="mt-5 flex items-center justify-between">
+            <div>
+              <span class="inline-flex rounded-full bg-amber-300/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-200">Best Seller</span>
+              <h2 class="mt-2 font-display text-xl font-bold text-white">Aceh Gayo Specialty</h2>
+              <p class="text-sm text-kopi-100/60">Notes: Dark Chocolate, Spice, Caramel</p>
+            </div>
+            <p class="text-lg font-bold text-amber-300">Rp95.000</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- KEUNGGULAN SECTION -->
+  <section id="keunggulan" class="border-y border-kopi-100 bg-white py-14 md:py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="mb-8 text-center">
+        <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-kopi-700">Dari kebun hingga cangkir</span>
+        <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold text-kopi-900">Kualitas yang terasa di setiap seduhan</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="group p-6 rounded-3xl bg-gradient-to-br from-kopi-50 to-white border border-kopi-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition duration-300">
+          <span class="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-kopi-900 text-amber-300 font-display font-bold">01</span>
+          <h3 class="font-bold text-lg text-kopi-900">Direct Trade</h3>
+          <p class="mt-2 text-sm text-stone-600 leading-relaxed">Bekerja sama langsung dengan koperasi petani kopi di Aceh, Toraja, Bali, dan Flores untuk kualitas panen terbaik.</p>
+        </div>
+        <div class="group p-6 rounded-3xl bg-gradient-to-br from-kopi-50 to-white border border-kopi-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition duration-300">
+          <span class="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-kopi-900 text-amber-300 font-display font-bold">02</span>
+          <h3 class="font-bold text-lg text-kopi-900">Small-Batch Roasting</h3>
+          <p class="mt-2 text-sm text-stone-600 leading-relaxed">Disangrai dalam skala kecil dengan profil suhu terkontrol agar karakter rasa asli biji kopi tetap terjaga.</p>
+        </div>
+        <div class="group p-6 rounded-3xl bg-gradient-to-br from-kopi-50 to-white border border-kopi-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition duration-300">
+          <span class="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-kopi-900 text-amber-300 font-display font-bold">03</span>
+          <h3 class="font-bold text-lg text-kopi-900">Giling Sesuai Metode</h3>
+          <p class="mt-2 text-sm text-stone-600 leading-relaxed">Tersedia dalam bentuk biji utuh (whole bean), giling kasar (French Press), medium (V60), atau halus (Espresso).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATALOG PRODUK (Responsive Grid + Group-Hover + Custom Component) -->
+  <section id="katalog" class="max-w-7xl mx-auto px-6 py-16 md:py-24">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
+      <div>
+        <span class="inline-flex items-center gap-2 rounded-full bg-kopi-100 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-kopi-700">Koleksi Pilihan</span>
+        <h2 class="mt-3 font-display text-3xl md:text-4xl font-bold text-kopi-900">Kopi istimewa, dari Nusantara</h2>
+      </div>
+      <p class="max-w-md border-l-2 border-amber-400 pl-4 text-sm leading-relaxed text-stone-600">
+        Kemasan 250 gram dengan katup satu arah (one-way valve) untuk menjaga kesegaran aroma.
+      </p>
+    </div>
+
+    <!-- Grid Responsif: 1 kolom (mobile), 2 kolom (sm), 4 kolom (lg) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Produk 1 -->
+      <article class="card-kopi group">
+        <div>
+          <div class="overflow-hidden rounded-2xl bg-[#f7ede1]">
+            <img src="assets/kopi-gayo.svg" alt="Aceh Gayo Arabika" class="w-full h-48 object-contain transition duration-500 group-hover:scale-105" />
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="badge-roast">Medium Roast</span>
+            <span class="text-xs text-stone-400">250g</span>
+          </div>
+          <h3 class="mt-2.5 font-display text-lg font-bold text-kopi-900 group-hover:text-kopi-700 transition">Aceh Gayo Arabika</h3>
+          <p class="mt-1 text-sm text-stone-500">Body tebal dengan sentuhan cokelat hitam dan rempah hangat.</p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between">
+          <span class="font-bold text-kopi-800">Rp95.000</span>
+          <button class="px-4 py-2.5 rounded-full bg-kopi-900 text-white text-xs font-semibold hover:bg-kopi-700 focus:outline-none focus:ring-2 focus:ring-kopi-500 focus:ring-offset-2 transition">
+            + Keranjang
+          </button>
+        </div>
+      </article>
+
+      <!-- Produk 2 -->
+      <article class="card-kopi group border-amber-300 bg-amber-50 ring-1 ring-amber-200">
+        <div>
+          <div class="relative overflow-hidden rounded-2xl bg-amber-100">
+            <img src="assets/kopi-toraja.svg" alt="Toraja Sapan" class="w-full h-48 object-contain transition duration-500 group-hover:scale-105" />
+            <span class="absolute top-3 left-3 rounded-full bg-amber-500 px-3 py-1 text-xs font-bold tracking-wide text-white shadow-sm">
+              Best Seller
+            </span>
+            <span class="absolute top-3 right-3 rounded-full bg-rose-600 px-3 py-1 text-xs font-bold text-white shadow-sm">
+              Diskon 10%
+            </span>
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="badge-roast">Medium-Dark</span>
+            <span class="text-xs text-stone-400">250g</span>
+          </div>
+          <h3 class="mt-2.5 font-display text-lg font-bold text-kopi-900 group-hover:text-kopi-700 transition">Toraja Sapan</h3>
+          <p class="mt-1 text-sm text-stone-500">Keseimbangan keasaman lembut dengan aftertaste gula aren.</p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between">
+          <div class="flex flex-col">
+            <span class="text-xs text-stone-500 line-through">Rp105.000</span>
+            <span class="font-bold text-rose-700">Rp94.500</span>
+          </div>
+          <button class="px-4 py-2.5 rounded-full bg-kopi-900 text-white text-xs font-semibold hover:bg-kopi-700 focus:outline-none focus:ring-2 focus:ring-kopi-500 focus:ring-offset-2 transition">
+            + Keranjang
+          </button>
+        </div>
+      </article>
+
+      <!-- Produk 3 -->
+      <article class="card-kopi group">
+        <div>
+          <div class="overflow-hidden rounded-2xl bg-[#fff3df]">
+            <img src="assets/kopi-kintamani.svg" alt="Bali Kintamani" class="w-full h-48 object-contain transition duration-500 group-hover:scale-105" />
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="badge-roast">Light-Medium</span>
+            <span class="text-xs text-stone-400">250g</span>
+          </div>
+          <h3 class="mt-2.5 font-display text-lg font-bold text-kopi-900 group-hover:text-kopi-700 transition">Bali Kintamani</h3>
+          <p class="mt-1 text-sm text-stone-500">Aroma citrus segar dan floral, sangat cocok untuk seduh manual V60.</p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between">
+          <span class="font-bold text-kopi-800">Rp92.000</span>
+          <button class="px-4 py-2.5 rounded-full bg-kopi-900 text-white text-xs font-semibold hover:bg-kopi-700 focus:outline-none focus:ring-2 focus:ring-kopi-500 focus:ring-offset-2 transition">
+            + Keranjang
+          </button>
+        </div>
+      </article>
+
+      <!-- Produk 4 -->
+      <article class="card-kopi group">
+        <div>
+          <div class="overflow-hidden rounded-2xl bg-[#eaf2e8]">
+            <img src="assets/kopi-flores.svg" alt="Flores Bajawa" class="w-full h-48 object-contain transition duration-500 group-hover:scale-105" />
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="badge-roast">Medium Roast</span>
+            <span class="text-xs text-stone-400">250g</span>
+          </div>
+          <h3 class="mt-2.5 font-display text-lg font-bold text-kopi-900 group-hover:text-kopi-700 transition">Flores Bajawa</h3>
+          <p class="mt-1 text-sm text-stone-500">Karakter manis karamel, kacang panggang, dan aroma tembakau halus.</p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between">
+          <span class="font-bold text-kopi-800">Rp98.000</span>
+          <button class="px-4 py-2.5 rounded-full bg-kopi-900 text-white text-xs font-semibold hover:bg-kopi-700 focus:outline-none focus:ring-2 focus:ring-kopi-500 focus:ring-offset-2 transition">
+            + Keranjang
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TUGAS MANDIRI: Tambahkan Banner Promo Responsif di bawah area ini -->
+
+  <!-- FOOTER -->
+  <footer id="kontak" class="relative overflow-hidden bg-gradient-to-br from-[#24150f] to-kopi-900 text-kopi-100">
+    <div class="max-w-7xl mx-auto px-6 py-12 md:py-14 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <p class="font-display text-2xl font-bold text-white">Kopi Nusantara Roastery</p>
+        <p class="text-sm text-kopi-200/80 mt-2">Secangkir cerita dari tanah Nusantara.</p>
+        <p class="text-xs text-kopi-200/60 mt-1">Project Praktikum Desain Web — Pertemuan 10 (Tailwind CSS)</p>
+      </div>
+      <div class="text-xs text-kopi-200 text-center md:text-right">
+        <p class="font-semibold text-amber-200">Kunjungi Roastery</p>
+        <p class="mt-2">Jl. Pendidikan Digital No. 10, Indonesia</p>
+        <p class="mt-1 text-kopi-200/60">&copy; 2026 Mata Kuliah Desain Web</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script ringan untuk toggle menu mobile -->
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

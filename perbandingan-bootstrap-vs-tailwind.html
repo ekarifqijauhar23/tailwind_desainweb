@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perbandingan Bootstrap vs Tailwind CSS — Pertemuan 10</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <header class="bg-slate-900 text-white py-8 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <span class="text-xs uppercase tracking-widest text-sky-400 font-bold">Pertemuan 10 — Desain Web</span>
+        <h1 class="text-2xl sm:text-3xl font-bold mt-1">Perbandingan: Bootstrap vs Tailwind CSS</h1>
+        <p class="text-sm text-slate-300 mt-1">Lihat perbedaan filosofi Component-First (Bootstrap) vs Utility-First (Tailwind) secara langsung.</p>
+      </div>
+      <a href="index.html" class="inline-flex items-center px-4 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-sm font-semibold transition">
+        &larr; Kembali ke Kopi Nusantara
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-10 space-y-10">
+
+    <!-- Perbandingan 1: Tombol (Button) -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+      <h2 class="text-lg font-bold text-slate-900 mb-4">1. Studi Kasus: Membuat Tombol (Button)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Bootstrap Style -->
+        <div class="p-5 rounded-xl bg-purple-50/60 border border-purple-200">
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-700">Pendekatan Bootstrap (Component-First)</span>
+          <div class="my-4">
+            <!-- Simulasi tampilan tombol Bootstrap standar -->
+            <button style="background-color:#0d6efd;color:#fff;padding:0.375rem 0.75rem;border-radius:0.375rem;font-size:1rem;border:none;cursor:pointer;">
+              Pesan Sekarang
+            </button>
+          </div>
+          <pre class="bg-slate-900 text-slate-100 p-4 rounded-lg text-xs overflow-x-auto"><code>&lt;button class="btn btn-primary"&gt;
+  Pesan Sekarang
+&lt;/button&gt;</code></pre>
+          <p class="mt-3 text-xs text-slate-600">
+            <strong>Kelebihan:</strong> Sangat ringkas.<br />
+            <strong>Kekurangan:</strong> Tampilan seragam dengan jutaan web Bootstrap lain; butuh CSS override jika ingin bentuk/warna khusus.
+          </p>
+        </div>
+
+        <!-- Tailwind Style -->
+        <div class="p-5 rounded-xl bg-sky-50/60 border border-sky-200">
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Pendekatan Tailwind CSS (Utility-First)</span>
+          <div class="my-4">
+            <button class="px-5 py-2.5 rounded-xl bg-amber-800 hover:bg-amber-900 text-white font-semibold text-sm shadow-sm transition">
+              Pesan Sekarang
+            </button>
+          </div>
+          <pre class="bg-slate-900 text-slate-100 p-4 rounded-lg text-xs overflow-x-auto"><code>&lt;button class="px-5 py-2.5 rounded-xl bg-amber-800
+               hover:bg-amber-900 text-white font-semibold
+               text-sm shadow-sm transition"&gt;
+  Pesan Sekarang
+&lt;/button&gt;</code></pre>
+          <p class="mt-3 text-xs text-slate-600">
+            <strong>Kelebihan:</strong> Desain bebas &amp; sesuai identitas brand tanpa menulis CSS baru.<br />
+            <strong>Kekurangan:</strong> Class di HTML terlihat lebih panjang (bisa diringkas dengan <code class="bg-slate-200 px-1 rounded">@apply</code>).
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Perbandingan 2: Tabel Ringkasan -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm overflow-x-auto">
+      <h2 class="text-lg font-bold text-slate-900 mb-4">2. Ringkasan Perbandingan Arsitektur</h2>
+      <table class="w-full text-left border-collapse text-sm">
+        <thead>
+          <tr class="bg-slate-900 text-white">
+            <th class="p-3 rounded-tl-lg">Kriteria</th>
+            <th class="p-3">Bootstrap 5</th>
+            <th class="p-3 rounded-tr-lg">Tailwind CSS</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          <tr>
+            <td class="p-3 font-semibold">Konsep Dasar</td>
+            <td class="p-3">Komponen siap pakai (.card, .navbar, .alert)</td>
+            <td class="p-3">Utility atomik (flex, p-4, text-sm, rounded-xl)</td>
+          </tr>
+          <tr class="bg-slate-50">
+            <td class="p-3 font-semibold">Identitas Visual Brand</td>
+            <td class="p-3">Cenderung seragam jika tidak dikustomisasi SASS</td>
+            <td class="p-3">Unik sejak awal, mudah mengikuti desain Figma</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-semibold">Ukuran CSS Produksi</td>
+            <td class="p-3">Relatif besar (~25–30 KB minified)</td>
+            <td class="p-3">Sangat kecil (~5–15 KB setelah tree-shaking)</td>
+          </tr>
+          <tr class="bg-slate-50">
+            <td class="p-3 font-semibold">Cocok Untuk</td>
+            <td class="p-3">Dashboard admin, aplikasi internal, prototipe cepat tanpa UI designer</td>
+            <td class="p-3">Landing page bisnis, e-commerce, SaaS, proyek React/Vue/Next.js</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+</body>
+</html>
